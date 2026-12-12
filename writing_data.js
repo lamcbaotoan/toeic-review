@@ -246,7 +246,7 @@ window.WRITING_SENTENCES = [
   { id: 18, image: "images/writing/s18.jpg", cues: "show / how / cook", sentence: "The woman is showing the girl how to cook." },
   { id: 19, image: "images/writing/s19.jpg", cues: "beautiful / moreover / dance", sentence: "The woman looks very beautiful; moreover, she dances well." },
   { id: 20, image: "images/writing/s20.jpg", cues: "storm / therefore / damage", sentence: "There was a storm; therefore, the car was damaged." },
-  { id: 21, image: "images/writing/s21.jpg", cues: "stand / although / cold", sentence: "She is standing outside although it is very cold." },
+  { id: 21, image: "images/writing/s21.jpg", cues: "stand / although / cold", sentence: "The woman is standing outside although it is very cold." },
   { id: 22, image: "images/writing/s22.jpg", cues: "explain / and / listen", sentence: "The woman is explaining, and the people are listening." },
   { id: 23, image: "images/writing/s23.jpg", cues: "stand / while / sit", sentence: "The man is standing while the people are sitting." },
   { id: 24, image: "images/writing/s24.jpg", cues: "close / after / over", sentence: "The stage is closed after the show is over." },
