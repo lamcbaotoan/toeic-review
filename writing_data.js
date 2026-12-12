@@ -254,6 +254,6 @@ window.WRITING_SENTENCES = [
   { id: 26, image: "images/writing/s26.jpg", cues: "look / when / meal", sentence: "The couple looks happy when they are having a meal together." },
   { id: 27, image: "images/writing/s27.jpg", cues: "watch / while / laptop", sentence: "The woman is using her laptop while the man is watching TV." },
   { id: 28, image: "images/writing/s28.jpg", cues: "excited / because / meeting", sentence: "They look excited because they are having an online meeting." },
-  { id: 29, image: "images/writing/s29.jpg", cues: "explain / so that / understand", sentence: "The man is explaining the chart so that everyone can understand." },
+  { id: 29, image: "images/writing/s29.jpg", cues: "explain / so that / understand", sentence: "The man is explaining the chart so that they can understand." },
   { id: 30, image: "images/writing/s30.jpg", cues: "fail / although / try", sentence: "He failed the test although he tried hard." }
 ];
