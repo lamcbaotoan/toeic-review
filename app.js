@@ -51,6 +51,35 @@
     return DATA.find((u) => u.unit === unitNum);
   }
 
+  // Build 4 options keeping the true answer at its exact book letter (A/B/C/D)
+  function getFixedLetterOptions(unitNum, partNum, item) {
+    const key = "fixed_" + qKey(unitNum, partNum, item.q);
+    if (state.meaningCache[key]) return state.meaningCache[key];
+
+    const letters = String(partNum) === "2" ? ["A", "B", "C"] : ["A", "B", "C", "D"];
+    const pool = PART_POOLS[String(partNum)] || [];
+    const candidates = pool.filter((t) => t !== item.answerText);
+    const distractors = [];
+    while (distractors.length < letters.length - 1 && candidates.length > 0) {
+      const idx = Math.floor(Math.random() * candidates.length);
+      distractors.push(candidates.splice(idx, 1)[0]);
+    }
+
+    let dIdx = 0;
+    const opts = letters.map((ltr) => {
+      if (ltr === item.answer) {
+        return { letter: ltr, text: item.answerText, isCorrect: true };
+      }
+      return {
+        letter: ltr,
+        text: distractors[dIdx++] || `Đáp án ${ltr}`,
+        isCorrect: false,
+      };
+    });
+    state.meaningCache[key] = opts;
+    return opts;
+  }
+
   // Build pool of answers per Part for "meaning" mode distractors
   const PART_POOLS = {};
   for (let p = 1; p <= 7; p++) {
@@ -119,6 +148,29 @@
   function renderUnitPills() {
     const container = document.getElementById("unitPills");
     container.innerHTML = "";
+
+    let allTotal = 0;
+    let allDone = 0;
+    DATA.forEach((u) => {
+      Object.entries(u.parts).forEach(([p, qs]) => {
+        qs.forEach((q) => {
+          if (q.isNoteOnly) return;
+          allTotal++;
+          if (state.progress[qKey(u.unit, p, q.q)]) allDone++;
+        });
+      });
+    });
+    const allBtn = document.createElement("button");
+    allBtn.className = "pill-btn" + (state.unit === "all" ? " active" : "");
+    allBtn.innerHTML = `<span>Tất cả 14 bài</span><span class="pill-count">${allDone}/${allTotal}</span>`;
+    allBtn.addEventListener("click", () => {
+      state.unit = "all";
+      if (state.part === "all") state.part = "1";
+      state.singleIndex = 0;
+      renderQuizView();
+    });
+    container.appendChild(allBtn);
+
     DATA.forEach((u) => {
       let total = 0;
       let done = 0;
@@ -160,25 +212,32 @@
     });
   }
 
-  function renderUnitBanner(unitObj) {
+  function renderUnitBanner(unitsToShow) {
     let total = 0;
     let correct = 0;
     let answered = 0;
-    Object.entries(unitObj.parts).forEach(([p, qs]) => {
-      qs.forEach((q) => {
-        if (q.isNoteOnly) return;
-        total++;
-        const pr = state.progress[qKey(unitObj.unit, p, q.q)];
-        if (pr) {
-          answered++;
-          if (pr.isCorrect) correct++;
-        }
+    const partsToCount = state.part === "all" ? ["1", "2", "3", "4", "5", "6", "7"] : [state.part];
+    unitsToShow.forEach((unitObj) => {
+      partsToCount.forEach((p) => {
+        (unitObj.parts[p] || []).forEach((q) => {
+          if (q.isNoteOnly) return;
+          total++;
+          const pr = state.progress[qKey(unitObj.unit, p, q.q)];
+          if (pr) {
+            answered++;
+            if (pr.isCorrect) correct++;
+          }
+        });
       });
     });
     const pct = total ? Math.round((answered / total) * 100) : 0;
+    const titleText =
+      state.unit === "all"
+        ? `Tất cả 14 Unit — ${PART_NAMES[state.part]}`
+        : `Unit ${unitsToShow[0].unit}: ${unitsToShow[0].title}`;
     document.getElementById("unitBanner").innerHTML = `
       <div>
-        <h2>Unit ${unitObj.unit}: ${unitObj.title}</h2>
+        <h2>${escapeHtml(titleText)}</h2>
         <p>Đã làm ${answered}/${total} câu • Đúng ${correct} câu</p>
       </div>
       <div class="unit-progress-wrap">
@@ -190,26 +249,28 @@
     `;
   }
 
-  function renderQuestions(unitObj) {
+  function renderQuestions(unitsToShow) {
     const listEl = document.getElementById("questionList");
     listEl.innerHTML = "";
 
     const partsToShow =
       state.part === "all" ? ["1", "2", "3", "4", "5", "6", "7"] : [state.part];
 
-    // Flatten filtered items for single-question view
+    // Flatten filtered items for single-question view & list view
     const flatItems = [];
-    partsToShow.forEach((pKey) => {
-      const qs = unitObj.parts[pKey] || [];
-      qs.forEach((item) => {
-        if (item.isNoteOnly) {
-          if (state.statusFilter === "all") flatItems.push({ pKey, item });
-          return;
-        }
-        const pr = state.progress[qKey(unitObj.unit, pKey, item.q)];
-        if (state.statusFilter === "unanswered" && pr) return;
-        if (state.statusFilter === "wrong" && (!pr || pr.isCorrect)) return;
-        flatItems.push({ pKey, item });
+    unitsToShow.forEach((unitObj) => {
+      partsToShow.forEach((pKey) => {
+        const qs = unitObj.parts[pKey] || [];
+        qs.forEach((item) => {
+          if (item.isNoteOnly) {
+            if (state.statusFilter === "all") flatItems.push({ unitObj, pKey, item });
+            return;
+          }
+          const pr = state.progress[qKey(unitObj.unit, pKey, item.q)];
+          if (state.statusFilter === "unanswered" && pr) return;
+          if (state.statusFilter === "wrong" && (!pr || pr.isCorrect)) return;
+          flatItems.push({ unitObj, pKey, item });
+        });
       });
     });
 
@@ -218,7 +279,7 @@
       return;
     }
 
-    function buildQuestionCard(pKey, item) {
+    function buildQuestionCard(unitObj, pKey, item) {
       if (item.isNoteOnly) {
         const noteCard = document.createElement("div");
         noteCard.className = "q-card";
@@ -296,21 +357,21 @@
 
       const optsGrid = document.createElement("div");
       const isLetterMode = state.mode === "letter";
-      optsGrid.className = "options-grid" + (isLetterMode ? " letter-only" : "");
+      optsGrid.className = "options-grid";
 
       if (isLetterMode) {
-        const letters = pKey === "2" ? ["A", "B", "C"] : ["A", "B", "C", "D"];
-        letters.forEach((ltr) => {
+        const choices = getFixedLetterOptions(unitObj.unit, pKey, item);
+        choices.forEach((ch) => {
           const btn = document.createElement("button");
           btn.className = "opt-btn";
-          btn.innerHTML = `<span class="opt-letter">${ltr}</span><span>Đáp án ${ltr}</span>`;
+          btn.innerHTML = `<span class="opt-letter">${ch.letter}</span><span>${escapeHtml(ch.text)}</span>`;
           if (saved) {
             btn.disabled = true;
-            if (ltr === item.answer) btn.classList.add("opt-correct");
-            else if (saved.chosen === ltr && !saved.isCorrect) btn.classList.add("opt-wrong");
+            if (ch.isCorrect) btn.classList.add("opt-correct");
+            else if (saved.chosen === ch.letter && !saved.isCorrect) btn.classList.add("opt-wrong");
           }
           btn.addEventListener("click", () => {
-            state.progress[key] = { chosen: ltr, isCorrect: ltr === item.answer };
+            state.progress[key] = { chosen: ch.letter, isCorrect: ch.isCorrect };
             saveProgress();
             renderQuizView();
           });
@@ -372,7 +433,7 @@
       `;
 
       listEl.appendChild(navBar);
-      listEl.appendChild(buildQuestionCard(cur.pKey, cur.item));
+      listEl.appendChild(buildQuestionCard(cur.unitObj, cur.pKey, cur.item));
 
       navBar.querySelector("#prevQBtn").addEventListener("click", () => {
         if (state.singleIndex > 0) { state.singleIndex--; renderQuizView(); }
@@ -409,6 +470,36 @@
       return;
     }
 
+    if (state.unit === "all") {
+      unitsToShow.forEach((unitObj) => {
+        const uItems = flatItems.filter((x) => x.unitObj.unit === unitObj.unit);
+        if (uItems.length === 0) return;
+
+        const secTitle = document.createElement("div");
+        secTitle.className = "part-section-title";
+        secTitle.textContent = `📌 Unit ${unitObj.unit}: ${unitObj.title} — ${PART_NAMES[state.part]} (${uItems.length} câu)`;
+        listEl.appendChild(secTitle);
+
+        if (state.mode === "study") {
+          const keyItems = uItems.map((x) => x.item).filter((x) => !x.isNoteOnly && x.answer);
+          if (keyItems.length > 0) {
+            const strip = document.createElement("div");
+            strip.className = "part-quick-keys";
+            strip.innerHTML =
+              `<span class="part-quick-keys-label">⚡ Đáp án U${unitObj.unit}-P${state.part}:</span>` +
+              keyItems.map((x) => `<span class="quick-key-chip">${x.q}.${x.answer}</span>`).join("");
+            listEl.appendChild(strip);
+          }
+        }
+
+        uItems.forEach(({ pKey, item }) => {
+          listEl.appendChild(buildQuestionCard(unitObj, pKey, item));
+        });
+      });
+      return;
+    }
+
+    const singleUnit = unitsToShow[0];
     partsToShow.forEach((pKey) => {
       const partItems = flatItems.filter((x) => x.pKey === pKey);
       if (partItems.length === 0) return;
@@ -431,7 +522,7 @@
       }
 
       partItems.forEach(({ item }) => {
-        listEl.appendChild(buildQuestionCard(pKey, item));
+        listEl.appendChild(buildQuestionCard(singleUnit, pKey, item));
       });
     });
   }
@@ -440,10 +531,10 @@
     updateGlobalScore();
     renderUnitPills();
     renderPartPills();
-    const unitObj = getUnitObj(state.unit);
-    if (unitObj) {
-      renderUnitBanner(unitObj);
-      renderQuestions(unitObj);
+    const unitsToShow = state.unit === "all" ? DATA : [getUnitObj(state.unit)].filter(Boolean);
+    if (unitsToShow.length > 0) {
+      renderUnitBanner(unitsToShow);
+      renderQuestions(unitsToShow);
     }
   }
 
@@ -1152,6 +1243,17 @@
 
   // Reset buttons
   document.getElementById("resetUnitBtn").addEventListener("click", () => {
+    if (state.unit === "all") {
+      if (confirm(`Xóa tiến độ của ${PART_NAMES[state.part]} trên cả 14 bài?`)) {
+        const pTarget = `_p${state.part}_`;
+        Object.keys(state.progress).forEach((k) => {
+          if (state.part === "all" || k.includes(pTarget)) delete state.progress[k];
+        });
+        saveProgress();
+        renderQuizView();
+      }
+      return;
+    }
     const prefix = `u${state.unit}_`;
     Object.keys(state.progress).forEach((k) => {
       if (k.startsWith(prefix)) delete state.progress[k];
