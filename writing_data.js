@@ -7,8 +7,8 @@ window.WRITING_TOPICS = [
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, people are not allowed to smoke in many public places and office buildings. In my opinion, I think this is a very good rule.",
-        vi: "Ngày nay, mọi người không được phép hút thuốc ở nhiều nơi công cộng và tòa nhà văn phòng. Theo tôi, đây là một quy định rất tốt."
+        en: "Nowadays, in some countries, people are no longer allowed to smoke in many public places and office buildings. In my opinion, I think this is a good rule.",
+        vi: "Ngày nay, ở một số quốc gia, mọi người không còn được phép hút thuốc ở nhiều nơi công cộng và tòa nhà văn phòng. Theo tôi, tôi nghĩ đây là một quy định tốt."
       },
       {
         label: "Thân bài 1",
@@ -22,8 +22,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that banning smoking in public places is a great idea. Every country should keep this rule to protect people.",
-        vi: "Tóm lại, tôi tin chắc rằng cấm hút thuốc nơi công cộng là một ý tưởng tuyệt vời. Mọi quốc gia nên giữ quy định này để bảo vệ mọi người."
+        en: "In conclusion, I strongly believe that this is a good rule. People should follow it.",
+        vi: "Tóm lại, tôi tin chắc rằng đây là một quy định tốt. Mọi người nên tuân theo nó."
       }
     ]
   },
@@ -35,8 +35,8 @@ window.WRITING_TOPICS = [
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, some people eat at restaurants, while others prepare and eat food at home. In my opinion, I prefer to prepare and eat food at home.",
-        vi: "Ngày nay, một số người ăn ở nhà hàng, trong khi người khác chuẩn bị và ăn đồ ăn tại nhà. Theo tôi, tôi thích chuẩn bị và ăn tại nhà hơn."
+        en: "Nowadays, some people prefer to eat at food stands or restaurants. Other people prefer to prepare and eat food at home. In my opinion, I prefer to prepare and eat food at home.",
+        vi: "Ngày nay, một số người thích ăn ở quán ăn hoặc nhà hàng. Người khác thích tự chuẩn bị và ăn đồ ăn tại nhà. Theo tôi, tôi thích tự chuẩn bị và ăn ở nhà hơn."
       },
       {
         label: "Thân bài 1",
@@ -50,8 +50,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that preparing and eating food at home is the best choice. Everyone should cook at home to stay healthy and save money.",
-        vi: "Tóm lại, tôi tin rằng tự nấu và ăn ở nhà là lựa chọn tốt nhất. Mọi người nên nấu ăn ở nhà để khỏe mạnh và tiết kiệm tiền."
+        en: "In conclusion, I strongly believe that I prefer to prepare and eat food at home. It is the best choice.",
+        vi: "Tóm lại, tôi tin chắc rằng tôi thích tự chuẩn bị và ăn ở nhà hơn. Đây là lựa chọn tốt nhất."
       }
     ]
   },
@@ -63,8 +63,8 @@ window.WRITING_TOPICS = [
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, many people talk about where children should live. In my opinion, I totally agree that it is better for children to grow up in the countryside than in a big city.",
-        vi: "Ngày nay, nhiều người bàn luận về nơi trẻ em nên sống. Theo tôi, tôi hoàn toàn đồng ý rằng trẻ em lớn lên ở nông thôn tốt hơn ở thành phố lớn."
+        en: "Nowadays, it is better for children to grow up in the countryside than in a big city. In my opinion, I totally agree with this idea.",
+        vi: "Ngày nay, trẻ em lớn lên ở nông thôn tốt hơn ở thành phố lớn. Theo tôi, tôi hoàn toàn đồng ý với ý kiến này."
       },
       {
         label: "Thân bài 1",
@@ -78,8 +78,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that the countryside is a great place for children to grow up. Parents should let their children enjoy nature there.",
-        vi: "Tóm lại, tôi tin rằng nông thôn là nơi tuyệt vời để trẻ lớn lên. Cha mẹ nên cho con tận hưởng thiên nhiên ở đó."
+        en: "In conclusion, I strongly believe that it is better for children to grow up in the countryside than in a big city. Parents should think about this.",
+        vi: "Tóm lại, tôi tin chắc rằng trẻ em lớn lên ở nông thôn tốt hơn ở thành phố lớn. Cha mẹ nên suy nghĩ về điều này."
       }
     ]
   },
@@ -91,8 +91,8 @@ window.WRITING_TOPICS = [
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, salary at work is an important topic. In my opinion, I totally agree that employers should pay young people the same salary as older colleagues doing the same job.",
-        vi: "Ngày nay, tiền lương khi đi làm là một chủ đề quan trọng. Theo tôi, tôi hoàn toàn đồng ý rằng chủ doanh nghiệp nên trả lương cho người trẻ bằng với đồng nghiệp lớn tuổi làm cùng một công việc."
+        en: "Nowadays, employers should pay young people the same salary as older colleagues doing the same job. In my opinion, I totally agree with this idea.",
+        vi: "Ngày nay, chủ doanh nghiệp nên trả lương cho người trẻ bằng với đồng nghiệp lớn tuổi làm cùng một công việc. Theo tôi, tôi hoàn toàn đồng ý với ý kiến này."
       },
       {
         label: "Thân bài 1",
@@ -106,8 +106,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that equal work deserves equal pay. Companies should follow this rule to keep good young workers.",
-        vi: "Tóm lại, tôi tin rằng làm việc ngang nhau xứng đáng nhận lương ngang nhau. Các công ty nên làm theo quy tắc này để giữ nhân viên trẻ giỏi."
+        en: "In conclusion, I strongly believe that employers should pay young people the same salary as older colleagues doing the same job. Companies should follow this rule.",
+        vi: "Tóm lại, tôi tin chắc rằng chủ doanh nghiệp nên trả lương cho người trẻ bằng đồng nghiệp lớn tuổi làm cùng công việc. Các công ty nên làm theo quy tắc này."
       }
     ]
   },
@@ -119,8 +119,8 @@ window.WRITING_TOPICS = [
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, making money is the main goal of many companies. However, I totally disagree that businesses should do anything they can to make a profit.",
-        vi: "Ngày nay, kiếm tiền là mục tiêu chính của nhiều công ty. Tuy nhiên, tôi hoàn toàn không đồng ý rằng doanh nghiệp nên làm bất cứ điều gì có thể để kiếm lợi nhuận."
+        en: "Nowadays, many people say that businesses should do anything they can to make a profit. In my opinion, I totally disagree with this idea.",
+        vi: "Ngày nay, nhiều người nói rằng doanh nghiệp nên làm bất cứ điều gì có thể để kiếm lợi nhuận. Theo tôi, tôi hoàn toàn không đồng ý với ý kiến này."
       },
       {
         label: "Thân bài 1",
@@ -134,8 +134,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that businesses should not do bad things to make a profit. Companies must protect people and nature first.",
-        vi: "Tóm lại, tôi tin rằng doanh nghiệp không nên làm điều xấu để kiếm lợi nhuận. Các công ty phải bảo vệ con người và thiên nhiên trước tiên."
+        en: "In conclusion, I strongly believe that businesses should not do anything they can to make a profit. Companies should protect people first.",
+        vi: "Tóm lại, tôi tin chắc rằng doanh nghiệp không nên làm bất cứ điều gì để kiếm lợi nhuận. Các công ty nên bảo vệ con người trước."
       }
     ]
   },
@@ -147,8 +147,8 @@ window.WRITING_TOPICS = [
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, people listen to music for different reasons and at different times. In my opinion, music is very important to many people because it brings many benefits.",
-        vi: "Ngày nay, mọi người nghe nhạc vì nhiều lý do và vào những thời điểm khác nhau. Theo tôi, âm nhạc rất quan trọng với nhiều người vì nó mang lại nhiều lợi ích."
+        en: "Nowadays, people listen to music for different reasons and at different times. In my opinion, music is important to many people for many reasons.",
+        vi: "Ngày nay, mọi người nghe nhạc vì nhiều lý do khác nhau và vào những thời điểm khác nhau. Theo tôi, âm nhạc quan trọng với nhiều người vì nhiều lý do."
       },
       {
         label: "Thân bài 1",
@@ -162,8 +162,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that music plays an important role in our life. Everyone should listen to music to feel happier every day.",
-        vi: "Tóm lại, tôi tin rằng âm nhạc đóng vai trò quan trọng trong cuộc sống. Mọi người nên nghe nhạc để cảm thấy vui vẻ hơn mỗi ngày."
+        en: "In conclusion, I strongly believe that music is important to many people. Everyone should listen to music.",
+        vi: "Tóm lại, tôi tin chắc rằng âm nhạc quan trọng với nhiều người. Mọi người nên nghe nhạc."
       }
     ]
   },
@@ -175,8 +175,8 @@ window.WRITING_TOPICS = [
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, many children spend hours in front of the screen every day. In my opinion, I totally agree that watching TV is bad for children.",
-        vi: "Ngày nay, nhiều trẻ em dành hàng giờ trước màn hình mỗi ngày. Theo tôi, tôi hoàn toàn đồng ý rằng xem TV có hại cho trẻ em."
+        en: "Nowadays, many people say that watching TV is bad for children. In my opinion, I totally agree that watching TV is bad for children.",
+        vi: "Ngày nay, nhiều người nói rằng xem TV có hại cho trẻ em. Theo tôi, tôi hoàn toàn đồng ý rằng xem TV có hại cho trẻ em."
       },
       {
         label: "Thân bài 1",
@@ -190,8 +190,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that watching TV brings many bad effects to children. Parents should limit TV time for their kids.",
-        vi: "Tóm lại, tôi tin rằng xem TV mang lại nhiều tác hại cho trẻ em. Cha mẹ nên giới hạn thời gian xem TV của con cái."
+        en: "In conclusion, I strongly believe that watching TV is bad for children. Parents should limit TV time.",
+        vi: "Tóm lại, tôi tin chắc rằng xem TV có hại cho trẻ em. Cha mẹ nên giới hạn thời gian xem TV."
       }
     ]
   },
@@ -203,8 +203,8 @@ window.WRITING_TOPICS = [
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, some people spend their free time indoors, while others go outside. In my opinion, I prefer to spend my free time outdoors.",
-        vi: "Ngày nay, một số người dành thời gian rảnh trong nhà, trong khi người khác đi ra ngoài. Theo tôi, tôi thích dành thời gian rảnh ở ngoài trời hơn."
+        en: "Nowadays, some people prefer to spend their free time outdoors. Other people prefer to spend their leisure time indoors. In my opinion, I prefer to spend my free time outdoors.",
+        vi: "Ngày nay, một số người thích dành thời gian rảnh ở ngoài trời. Người khác thích dành thời gian thư giãn ở trong nhà. Theo tôi, tôi thích dành thời gian rảnh ở ngoài trời hơn."
       },
       {
         label: "Thân bài 1",
@@ -218,8 +218,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that spending free time outdoors is the best choice. Everyone should go outside more to stay healthy and happy.",
-        vi: "Tóm lại, tôi tin rằng dành thời gian rảnh ngoài trời là lựa chọn tốt nhất. Mọi người nên ra ngoài nhiều hơn để khỏe mạnh và vui vẻ."
+        en: "In conclusion, I strongly believe that I prefer to spend my free time outdoors. It is the best choice.",
+        vi: "Tóm lại, tôi tin chắc rằng tôi thích dành thời gian rảnh ở ngoài trời hơn. Đây là lựa chọn tốt nhất."
       }
     ]
   }
