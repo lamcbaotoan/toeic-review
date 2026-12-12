@@ -9,8 +9,8 @@ window.WRITING_TOPICS = [
       vi: "Ngày nay, ở một số quốc gia, mọi người không còn được phép hút thuốc ở nhiều nơi công cộng và tòa nhà văn phòng. Theo tôi, tôi nghĩ đây là một quy định tốt."
     },
     promptOutro: {
-      en: "In conclusion, I strongly believe that this is a good rule. People should follow it.",
-      vi: "Tóm lại, tôi tin chắc rằng đây là một quy định tốt. Mọi người nên tuân theo nó."
+      en: "In conclusion, I strongly believe that it is a good rule that people are no longer allowed to smoke in many public places and office buildings.",
+      vi: "Tóm lại, tôi tin chắc rằng đây là một quy định tốt khi mọi người không còn được phép hút thuốc ở nhiều nơi công cộng và tòa nhà văn phòng."
     },
     paragraphs: [
       {
@@ -45,8 +45,8 @@ window.WRITING_TOPICS = [
       vi: "Ngày nay, một số người thích ăn ở quán ăn hoặc nhà hàng. Người khác thích tự chuẩn bị và ăn đồ ăn tại nhà. Theo tôi, tôi thích tự chuẩn bị và ăn ở nhà hơn."
     },
     promptOutro: {
-      en: "In conclusion, I strongly believe that I prefer to prepare and eat food at home. It is the best choice.",
-      vi: "Tóm lại, tôi tin chắc rằng tôi thích tự chuẩn bị và ăn ở nhà hơn. Đây là lựa chọn tốt nhất."
+      en: "In conclusion, while some people prefer to eat at food stands or restaurants, I strongly believe that I prefer to prepare and eat food at home.",
+      vi: "Tóm lại, trong khi một số người thích ăn ở quán ăn hoặc nhà hàng, tôi tin chắc rằng tôi thích tự chuẩn bị và ăn đồ ăn tại nhà hơn."
     },
     paragraphs: [
       {
@@ -189,8 +189,8 @@ window.WRITING_TOPICS = [
       vi: "Ngày nay, mọi người nghe nhạc vì nhiều lý do khác nhau và vào những thời điểm khác nhau. Theo tôi, âm nhạc quan trọng với nhiều người vì nhiều lý do."
     },
     promptOutro: {
-      en: "In conclusion, I strongly believe that music is important to many people. Everyone should listen to music.",
-      vi: "Tóm lại, tôi tin chắc rằng âm nhạc quan trọng với nhiều người. Mọi người nên nghe nhạc."
+      en: "In conclusion, I strongly believe that people listen to music for different reasons and at different times, and music is important to many people.",
+      vi: "Tóm lại, tôi tin chắc rằng mọi người nghe nhạc vì nhiều lý do và vào những thời điểm khác nhau, và âm nhạc rất quan trọng với nhiều người."
     },
     paragraphs: [
       {
@@ -261,8 +261,8 @@ window.WRITING_TOPICS = [
       vi: "Ngày nay, một số người thích dành thời gian rảnh ở ngoài trời. Người khác thích dành thời gian thư giãn ở trong nhà. Theo tôi, tôi thích dành thời gian rảnh ở ngoài trời hơn."
     },
     promptOutro: {
-      en: "In conclusion, I strongly believe that I prefer to spend my free time outdoors. It is the best choice.",
-      vi: "Tóm lại, tôi tin chắc rằng tôi thích dành thời gian rảnh ở ngoài trời hơn. Đây là lựa chọn tốt nhất."
+      en: "In conclusion, while some people prefer to spend their leisure time indoors, I strongly believe that I prefer to spend my free time outdoors.",
+      vi: "Tóm lại, trong khi một số người thích dành thời gian thư giãn ở trong nhà, tôi tin chắc rằng tôi thích dành thời gian rảnh ở ngoài trời hơn."
     },
     paragraphs: [
       {
