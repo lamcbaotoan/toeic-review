@@ -70,6 +70,10 @@
           </div>
 
           <div class="filter-group">
+            <div class="view-toggle" id="quizViewToggle">
+              <button type="button" class="view-btn active" data-view="list">📜 Danh sách</button>
+              <button type="button" class="view-btn" data-view="single">🎯 Từng câu</button>
+            </div>
             <select id="statusFilter" class="select-input">
               <option value="all">Tất cả câu hỏi</option>
               <option value="unanswered">Chưa trả lời</option>
@@ -157,8 +161,12 @@
               <span>⌨️ Luyện nhớ (Tự gõ lại)</span>
             </label>
           </div>
-          <div class="filter-group" id="writingViWrap">
-            <label class="seg-btn">
+          <div class="filter-group" id="writingControlsRight">
+            <div class="view-toggle" id="writingViewToggle">
+              <button type="button" class="view-btn active" data-wview="list">📜 Danh sách</button>
+              <button type="button" class="view-btn" data-wview="single">🎯 Từng câu</button>
+            </div>
+            <label class="seg-btn" id="writingViWrap">
               <input type="checkbox" id="toggleWritingVi" checked />
               <span>Hiện dịch nghĩa</span>
             </label>

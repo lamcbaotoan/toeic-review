@@ -17,11 +17,15 @@
     unit: 1,
     part: "all",
     mode: "letter", // "letter" | "meaning" | "study"
+    quizView: "list", // "list" | "single"
+    singleIndex: 0,
     statusFilter: "all",
     statsScope: "56", // "56" | "5" | "6"
     writingSection: "topics", // "topics" | "sentences"
     writingTopic: "all", // "all" | 1..8
     writingMode: "read", // "read" | "practice"
+    writingView: "list", // "list" | "single"
+    writingSingleIndex: 0,
     writingShowVi: true,
     progress: loadProgress(),
     meaningCache: {}, // key -> shuffled options array
@@ -132,6 +136,7 @@
       btn.title = u.title;
       btn.addEventListener("click", () => {
         state.unit = u.unit;
+        state.singleIndex = 0;
         renderQuizView();
       });
       container.appendChild(btn);
@@ -148,6 +153,7 @@
       btn.textContent = PART_NAMES[pk];
       btn.addEventListener("click", () => {
         state.part = pk;
+        state.singleIndex = 0;
         renderQuizView();
       });
       container.appendChild(btn);
@@ -191,190 +197,243 @@
     const partsToShow =
       state.part === "all" ? ["1", "2", "3", "4", "5", "6", "7"] : [state.part];
 
-    let renderedCount = 0;
-
+    // Flatten filtered items for single-question view
+    const flatItems = [];
     partsToShow.forEach((pKey) => {
       const qs = unitObj.parts[pKey] || [];
-      const filtered = qs.filter((item) => {
-        if (item.isNoteOnly) return state.statusFilter === "all";
+      qs.forEach((item) => {
+        if (item.isNoteOnly) {
+          if (state.statusFilter === "all") flatItems.push({ pKey, item });
+          return;
+        }
         const pr = state.progress[qKey(unitObj.unit, pKey, item.q)];
-        if (state.statusFilter === "unanswered") return !pr;
-        if (state.statusFilter === "wrong") return pr && !pr.isCorrect;
-        return true;
+        if (state.statusFilter === "unanswered" && pr) return;
+        if (state.statusFilter === "wrong" && (!pr || pr.isCorrect)) return;
+        flatItems.push({ pKey, item });
       });
+    });
 
-      if (filtered.length === 0) return;
+    if (flatItems.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">Không có câu hỏi nào phù hợp với bộ lọc hiện tại.</div>`;
+      return;
+    }
+
+    function buildQuestionCard(pKey, item) {
+      if (item.isNoteOnly) {
+        const noteCard = document.createElement("div");
+        noteCard.className = "q-card";
+        noteCard.innerHTML = `
+          <div class="q-head"><span class="q-badge">Ghi chú</span></div>
+          <p class="q-prompt">${escapeHtml(item.question)}</p>
+          <div class="q-note">${escapeHtml(item.note)}</div>
+        `;
+        return noteCard;
+      }
+
+      const key = qKey(unitObj.unit, pKey, item.q);
+      const saved = state.progress[key];
+
+      const card = document.createElement("div");
+      card.className = "q-card" + (saved ? (saved.isCorrect ? " is-correct" : " is-wrong") : "");
+
+      const head = document.createElement("div");
+      head.className = "q-head";
+      head.innerHTML = `
+        <span class="q-badge">Unit ${unitObj.unit} • Part ${pKey} • Câu ${item.q}</span>
+        <span class="q-status ${saved ? (saved.isCorrect ? "ok" : "err") : ""}">
+          ${saved ? (saved.isCorrect ? "✓ Chính xác" : "✕ Chưa đúng") : "Chưa trả lời"}
+        </span>
+      `;
+      card.appendChild(head);
+
+      if (pKey === "1" && item.image) {
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "part1-img-wrap";
+        imgWrap.innerHTML = `
+          <img src="${item.image}" alt="Unit ${unitObj.unit} Part 1 Câu ${item.q}" class="part1-img" loading="lazy" />
+          <div class="part1-img-hint">🔍 Bấm vào ảnh để phóng to</div>
+        `;
+        imgWrap.querySelector("img").addEventListener("click", () => {
+          openImgModal(item.image, `Unit ${unitObj.unit} — Part 1 — Câu ${item.q}`);
+        });
+        card.appendChild(imgWrap);
+      }
+
+      const prompt = document.createElement("p");
+      prompt.className = "q-prompt";
+      if (state.mode === "study") {
+        if (item.question) {
+          prompt.innerHTML = `${item.q}. ${highlightSignalsHtml(item.question, item, pKey)}`;
+        } else if (pKey === "1") {
+          prompt.textContent = `${item.q}. Nhìn tranh — Dấu hiệu & Đáp án chuẩn:`;
+        } else {
+          prompt.textContent = `${item.q}. Đáp án đoạn văn (${pKey === "6" ? "Part 6" : "Câu " + item.q}):`;
+        }
+      } else {
+        if (item.question) {
+          prompt.textContent = `${item.q}. ${item.question}`;
+        } else if (pKey === "1") {
+          prompt.textContent = `${item.q}. Nhìn tranh và chọn đáp án đúng (A, B, C hoặc D):`;
+        } else {
+          prompt.textContent = `${item.q}. Chọn đáp án đúng cho chỗ trống (${pKey === "6" ? "Part 6" : "Câu " + item.q}):`;
+        }
+      }
+      card.appendChild(prompt);
+
+      if (state.mode === "study") {
+        const studyBox = document.createElement("div");
+        studyBox.className = "study-answer-box";
+        studyBox.innerHTML = `
+          <div class="study-answer-main">
+            <span class="study-letter-pill">(${item.answer})</span>
+            <span>${escapeHtml(item.answerText)}</span>
+          </div>
+          ${item.note ? `<div class="study-note-pill">💡 Dấu hiệu: ${escapeHtml(item.note)}</div>` : ""}
+        `;
+        card.appendChild(studyBox);
+        return card;
+      }
+
+      const optsGrid = document.createElement("div");
+      const isLetterMode = state.mode === "letter";
+      optsGrid.className = "options-grid" + (isLetterMode ? " letter-only" : "");
+
+      if (isLetterMode) {
+        const letters = pKey === "2" ? ["A", "B", "C"] : ["A", "B", "C", "D"];
+        letters.forEach((ltr) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.innerHTML = `<span class="opt-letter">${ltr}</span><span>Đáp án ${ltr}</span>`;
+          if (saved) {
+            btn.disabled = true;
+            if (ltr === item.answer) btn.classList.add("opt-correct");
+            else if (saved.chosen === ltr && !saved.isCorrect) btn.classList.add("opt-wrong");
+          }
+          btn.addEventListener("click", () => {
+            state.progress[key] = { chosen: ltr, isCorrect: ltr === item.answer };
+            saveProgress();
+            renderQuizView();
+          });
+          optsGrid.appendChild(btn);
+        });
+      } else {
+        const choices = getShuffledMeaningOptions(unitObj.unit, pKey, item);
+        choices.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.innerHTML = `<span class="opt-letter">${ch.letter}</span><span>${escapeHtml(ch.text)}</span>`;
+          if (saved) {
+            btn.disabled = true;
+            if (ch.isCorrect) btn.classList.add("opt-correct");
+            else if (saved.chosenText === ch.text && !saved.isCorrect) btn.classList.add("opt-wrong");
+          }
+          btn.addEventListener("click", () => {
+            state.progress[key] = { chosen: ch.letter, chosenText: ch.text, isCorrect: ch.isCorrect };
+            saveProgress();
+            renderQuizView();
+          });
+          optsGrid.appendChild(btn);
+        });
+      }
+      card.appendChild(optsGrid);
+
+      if (saved) {
+        const fb = document.createElement("div");
+        fb.className = "q-feedback " + (saved.isCorrect ? "ok" : "err");
+        fb.innerHTML = `
+          <div><strong>Đáp án chuẩn trong sách:</strong> (${item.answer}) ${escapeHtml(item.answerText)}</div>
+          ${item.note ? `<div class="q-note">💡 <em>Giải thích:</em> ${escapeHtml(item.note)}</div>` : ""}
+        `;
+        card.appendChild(fb);
+      }
+      return card;
+    }
+
+    if (state.quizView === "single") {
+      if (state.singleIndex >= flatItems.length) state.singleIndex = flatItems.length - 1;
+      if (state.singleIndex < 0) state.singleIndex = 0;
+
+      const cur = flatItems[state.singleIndex];
+      const partOrder = ["1", "2", "3", "4", "5", "6", "7"];
+      const curPartIdx = partOrder.indexOf(cur.pKey);
+
+      const navBar = document.createElement("div");
+      navBar.className = "single-nav-bar";
+      navBar.innerHTML = `
+        <div class="single-nav-group">
+          <button type="button" class="single-nav-btn" id="prevQBtn" ${state.singleIndex === 0 ? "disabled" : ""}>⬅️ Câu trước</button>
+          <span class="single-counter">Câu ${state.singleIndex + 1} / ${flatItems.length} (Part ${cur.pKey})</span>
+          <button type="button" class="single-nav-btn primary" id="nextQBtn" ${state.singleIndex >= flatItems.length - 1 ? "disabled" : ""}>Câu tiếp ➡️</button>
+        </div>
+        <div class="single-nav-group">
+          <button type="button" class="single-nav-btn" id="prevPartBtn" ${curPartIdx <= 0 ? "disabled" : ""}>⏮️ Part trước</button>
+          <button type="button" class="single-nav-btn" id="nextPartBtn" ${curPartIdx >= partOrder.length - 1 ? "disabled" : ""}>Part tiếp ⏭️</button>
+        </div>
+      `;
+
+      listEl.appendChild(navBar);
+      listEl.appendChild(buildQuestionCard(cur.pKey, cur.item));
+
+      navBar.querySelector("#prevQBtn").addEventListener("click", () => {
+        if (state.singleIndex > 0) { state.singleIndex--; renderQuizView(); }
+      });
+      navBar.querySelector("#nextQBtn").addEventListener("click", () => {
+        if (state.singleIndex < flatItems.length - 1) { state.singleIndex++; renderQuizView(); }
+      });
+      navBar.querySelector("#prevPartBtn").addEventListener("click", () => {
+        if (curPartIdx > 0) {
+          const prevP = partOrder[curPartIdx - 1];
+          if (state.part === "all") {
+            const idx = flatItems.findIndex((x) => x.pKey === prevP);
+            if (idx !== -1) state.singleIndex = idx;
+          } else {
+            state.part = prevP;
+            state.singleIndex = 0;
+          }
+          renderQuizView();
+        }
+      });
+      navBar.querySelector("#nextPartBtn").addEventListener("click", () => {
+        if (curPartIdx < partOrder.length - 1) {
+          const nextP = partOrder[curPartIdx + 1];
+          if (state.part === "all") {
+            const idx = flatItems.findIndex((x) => x.pKey === nextP);
+            if (idx !== -1) state.singleIndex = idx;
+          } else {
+            state.part = nextP;
+            state.singleIndex = 0;
+          }
+          renderQuizView();
+        }
+      });
+      return;
+    }
+
+    partsToShow.forEach((pKey) => {
+      const partItems = flatItems.filter((x) => x.pKey === pKey);
+      if (partItems.length === 0) return;
 
       const secTitle = document.createElement("div");
       secTitle.className = "part-section-title";
-      secTitle.textContent = `📌 ${PART_NAMES[pKey]} (${filtered.length} câu)`;
+      secTitle.textContent = `📌 ${PART_NAMES[pKey]} (${partItems.length} câu)`;
       listEl.appendChild(secTitle);
 
       if (state.mode === "study") {
-        const keyItems = filtered.filter((x) => !x.isNoteOnly && x.answer);
+        const keyItems = partItems.map((x) => x.item).filter((x) => !x.isNoteOnly && x.answer);
         if (keyItems.length > 0) {
           const strip = document.createElement("div");
           strip.className = "part-quick-keys";
           strip.innerHTML =
             `<span class="part-quick-keys-label">⚡ Đáp án Part ${pKey}:</span>` +
-            keyItems
-              .map((x) => `<span class="quick-key-chip">${x.q}.${x.answer}</span>`)
-              .join("");
+            keyItems.map((x) => `<span class="quick-key-chip">${x.q}.${x.answer}</span>`).join("");
           listEl.appendChild(strip);
         }
       }
 
-      filtered.forEach((item) => {
-        renderedCount++;
-        if (item.isNoteOnly) {
-          const noteCard = document.createElement("div");
-          noteCard.className = "q-card";
-          noteCard.innerHTML = `
-            <div class="q-head"><span class="q-badge">Ghi chú</span></div>
-            <p class="q-prompt">${escapeHtml(item.question)}</p>
-            <div class="q-note">${escapeHtml(item.note)}</div>
-          `;
-          listEl.appendChild(noteCard);
-          return;
-        }
-
-        const key = qKey(unitObj.unit, pKey, item.q);
-        const saved = state.progress[key];
-
-        const card = document.createElement("div");
-        card.className = "q-card" + (saved ? (saved.isCorrect ? " is-correct" : " is-wrong") : "");
-
-        // Head
-        const head = document.createElement("div");
-        head.className = "q-head";
-        head.innerHTML = `
-          <span class="q-badge">Unit ${unitObj.unit} • Part ${pKey} • Câu ${item.q}</span>
-          <span class="q-status ${saved ? (saved.isCorrect ? "ok" : "err") : ""}">
-            ${saved ? (saved.isCorrect ? "✓ Chính xác" : "✕ Chưa đúng") : "Chưa trả lời"}
-          </span>
-        `;
-        card.appendChild(head);
-
-        // Part 1 Image BEFORE question
-        if (pKey === "1" && item.image) {
-          const imgWrap = document.createElement("div");
-          imgWrap.className = "part1-img-wrap";
-          imgWrap.innerHTML = `
-            <img src="${item.image}" alt="Unit ${unitObj.unit} Part 1 Câu ${item.q}" class="part1-img" loading="lazy" />
-            <div class="part1-img-hint">🔍 Bấm vào ảnh để phóng to</div>
-          `;
-          imgWrap.querySelector("img").addEventListener("click", () => {
-            openImgModal(item.image, `Unit ${unitObj.unit} — Part 1 — Câu ${item.q}`);
-          });
-          card.appendChild(imgWrap);
-        }
-
-        // Prompt
-        const prompt = document.createElement("p");
-        prompt.className = "q-prompt";
-        if (state.mode === "study") {
-          if (item.question) {
-            prompt.innerHTML = `${item.q}. ${highlightSignalsHtml(item.question, item, pKey)}`;
-          } else if (pKey === "1") {
-            prompt.textContent = `${item.q}. Nhìn tranh — Dấu hiệu & Đáp án chuẩn:`;
-          } else {
-            prompt.textContent = `${item.q}. Đáp án đoạn văn (${pKey === "6" ? "Part 6" : "Câu " + item.q}):`;
-          }
-        } else {
-          if (item.question) {
-            prompt.textContent = `${item.q}. ${item.question}`;
-          } else if (pKey === "1") {
-            prompt.textContent = `${item.q}. Nhìn tranh và chọn đáp án đúng (A, B, C hoặc D):`;
-          } else {
-            prompt.textContent = `${item.q}. Chọn đáp án đúng cho chỗ trống (${pKey === "6" ? "Part 6" : "Câu " + item.q}):`;
-          }
-        }
-        card.appendChild(prompt);
-
-        if (state.mode === "study") {
-          const studyBox = document.createElement("div");
-          studyBox.className = "study-answer-box";
-          studyBox.innerHTML = `
-            <div class="study-answer-main">
-              <span class="study-letter-pill">(${item.answer})</span>
-              <span>${escapeHtml(item.answerText)}</span>
-            </div>
-            ${item.note ? `<div class="study-note-pill">💡 Dấu hiệu: ${escapeHtml(item.note)}</div>` : ""}
-          `;
-          card.appendChild(studyBox);
-          listEl.appendChild(card);
-          return;
-        }
-
-        // Options
-        const optsGrid = document.createElement("div");
-        const isLetterMode = state.mode === "letter";
-        optsGrid.className = "options-grid" + (isLetterMode ? " letter-only" : "");
-
-        if (isLetterMode) {
-          const letters = pKey === "2" ? ["A", "B", "C"] : ["A", "B", "C", "D"];
-          letters.forEach((ltr) => {
-            const btn = document.createElement("button");
-            btn.className = "opt-btn";
-            btn.innerHTML = `<span class="opt-letter">${ltr}</span><span>Đáp án ${ltr}</span>`;
-            if (saved) {
-              btn.disabled = true;
-              if (ltr === item.answer) btn.classList.add("opt-correct");
-              else if (saved.chosen === ltr && !saved.isCorrect) btn.classList.add("opt-wrong");
-            }
-            btn.addEventListener("click", () => {
-              state.progress[key] = {
-                chosen: ltr,
-                isCorrect: ltr === item.answer,
-              };
-              saveProgress();
-              renderQuizView();
-            });
-            optsGrid.appendChild(btn);
-          });
-        } else {
-          const choices = getShuffledMeaningOptions(unitObj.unit, pKey, item);
-          choices.forEach((ch) => {
-            const btn = document.createElement("button");
-            btn.className = "opt-btn";
-            btn.innerHTML = `<span class="opt-letter">${ch.letter}</span><span>${escapeHtml(ch.text)}</span>`;
-            if (saved) {
-              btn.disabled = true;
-              if (ch.isCorrect) btn.classList.add("opt-correct");
-              else if (saved.chosenText === ch.text && !saved.isCorrect) btn.classList.add("opt-wrong");
-            }
-            btn.addEventListener("click", () => {
-              state.progress[key] = {
-                chosen: ch.letter,
-                chosenText: ch.text,
-                isCorrect: ch.isCorrect,
-              };
-              saveProgress();
-              renderQuizView();
-            });
-            optsGrid.appendChild(btn);
-          });
-        }
-        card.appendChild(optsGrid);
-
-        // Feedback after answering
-        if (saved) {
-          const fb = document.createElement("div");
-          fb.className = "q-feedback " + (saved.isCorrect ? "ok" : "err");
-          fb.innerHTML = `
-            <div><strong>Đáp án chuẩn trong sách:</strong> (${item.answer}) ${escapeHtml(item.answerText)}</div>
-            ${item.note ? `<div class="q-note">💡 <em>Giải thích:</em> ${escapeHtml(item.note)}</div>` : ""}
-          `;
-          card.appendChild(fb);
-        }
-
-        listEl.appendChild(card);
+      partItems.forEach(({ item }) => {
+        listEl.appendChild(buildQuestionCard(pKey, item));
       });
     });
-
-    if (renderedCount === 0) {
-      listEl.innerHTML = `<div class="empty-state">Không có câu hỏi nào phù hợp với bộ lọc hiện tại.</div>`;
-    }
   }
 
   function renderQuizView() {
@@ -821,8 +880,10 @@
   function renderWritingView() {
     const topicsRow = document.getElementById("writingTopicsRow");
     const viWrap = document.getElementById("writingViWrap");
+    const wToggle = document.getElementById("writingViewToggle");
     if (topicsRow) topicsRow.style.display = state.writingSection === "topics" ? "" : "none";
     if (viWrap) viWrap.style.display = state.writingSection === "topics" ? "" : "none";
+    if (wToggle) wToggle.style.display = state.writingSection === "sentences" ? "inline-flex" : "none";
 
     document.querySelectorAll("#writingSectionPills .pill-btn").forEach((b) => {
       b.classList.toggle("active", b.getAttribute("data-wsec") === state.writingSection);
@@ -845,7 +906,33 @@
       `;
       listEl.appendChild(tips);
 
-      WRITING_SENTENCES.forEach((item) => {
+      const sentencesToRender =
+        state.writingView === "single"
+          ? [WRITING_SENTENCES[Math.min(Math.max(0, state.writingSingleIndex), WRITING_SENTENCES.length - 1)]]
+          : WRITING_SENTENCES;
+
+      if (state.writingView === "single") {
+        if (state.writingSingleIndex >= WRITING_SENTENCES.length) state.writingSingleIndex = WRITING_SENTENCES.length - 1;
+        if (state.writingSingleIndex < 0) state.writingSingleIndex = 0;
+        const wNav = document.createElement("div");
+        wNav.className = "single-nav-bar";
+        wNav.innerHTML = `
+          <div class="single-nav-group">
+            <button type="button" class="single-nav-btn" id="prevWSBtn" ${state.writingSingleIndex === 0 ? "disabled" : ""}>⬅️ Câu trước</button>
+            <span class="single-counter">Câu ${state.writingSingleIndex + 1} / ${WRITING_SENTENCES.length}</span>
+            <button type="button" class="single-nav-btn primary" id="nextWSBtn" ${state.writingSingleIndex >= WRITING_SENTENCES.length - 1 ? "disabled" : ""}>Câu tiếp ➡️</button>
+          </div>
+        `;
+        wNav.querySelector("#prevWSBtn").addEventListener("click", () => {
+          if (state.writingSingleIndex > 0) { state.writingSingleIndex--; renderWritingView(); }
+        });
+        wNav.querySelector("#nextWSBtn").addEventListener("click", () => {
+          if (state.writingSingleIndex < WRITING_SENTENCES.length - 1) { state.writingSingleIndex++; renderWritingView(); }
+        });
+        listEl.appendChild(wNav);
+      }
+
+      sentencesToRender.forEach((item) => {
         const card = document.createElement("div");
         card.className = "q-card";
         const imgHtml = item.image
@@ -1023,9 +1110,30 @@
     });
   });
 
+  document.querySelectorAll("#quizViewToggle .view-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#quizViewToggle .view-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.quizView = btn.getAttribute("data-view");
+      state.singleIndex = 0;
+      renderQuizView();
+    });
+  });
+
+  document.querySelectorAll("#writingViewToggle .view-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#writingViewToggle .view-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.writingView = btn.getAttribute("data-wview");
+      state.writingSingleIndex = 0;
+      renderWritingView();
+    });
+  });
+
   // Status filter
   document.getElementById("statusFilter").addEventListener("change", (e) => {
     state.statusFilter = e.target.value;
+    state.singleIndex = 0;
     renderQuizView();
   });
 
