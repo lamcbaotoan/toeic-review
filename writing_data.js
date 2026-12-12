@@ -252,7 +252,7 @@ window.WRITING_SENTENCES = [
   { id: 24, image: "images/writing/s24.jpg", cues: "close / after / over", sentence: "The stage is closed after the show is over." },
   { id: 25, image: "images/writing/s25.jpg", cues: "school / because / fever", sentence: "The boy cannot go to school because he has a fever." },
   { id: 26, image: "images/writing/s26.jpg", cues: "look / when / meal", sentence: "The couple looks happy when they are having a meal together." },
-  { id: 27, image: "images/writing/s27.jpg", cues: "watch / while / laptop", sentence: "The woman is using her laptop while the man is watching TV." },
+  { id: 27, image: "images/writing/s27.jpg", cues: "watch / while / laptop", sentence: "The man is watching TV while the woman is using a laptop." },
   { id: 28, image: "images/writing/s28.jpg", cues: "excited / because / meeting", sentence: "They look excited because they are having an online meeting." },
   { id: 29, image: "images/writing/s29.jpg", cues: "explain / so that / understand", sentence: "The man is explaining the chart so that they can understand." },
   { id: 30, image: "images/writing/s30.jpg", cues: "fail / although / try", sentence: "The man failed the job although he tried hard." }
