@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Ôn Tập Trắc Nghiệm TOEIC — 14 Units (Part 1 - Part 7)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">TOEIC</span>
+        <div>
+          <h1>Ôn Tập Trắc Nghiệm 14 Bài</h1>
+          <p class="subtitle">Developing Skills for the TOEIC Test • Part 1 → Part 7</p>
+        </div>
+      </div>
+
+      <nav class="main-tabs" aria-label="Chế độ xem">
+        <button class="tab-btn active" data-tab="quiz">📝 Luyện Trắc Nghiệm</button>
+        <button class="tab-btn" data-tab="stats56">📊 Tổng Hợp Part 5 &amp; 6</button>
+        <button class="tab-btn" data-tab="writing">✍️ Phần Viết (8 Topic + 30 Câu)</button>
+      </nav>
+
+      <div class="global-score" id="globalScoreBox">
+        <div class="score-pill">
+          <span class="dot dot-green"></span>
+          <span>Đúng: <strong id="totalCorrect">0</strong></span>
+        </div>
+        <div class="score-pill">
+          <span class="dot dot-red"></span>
+          <span>Sai: <strong id="totalWrong">0</strong></span>
+        </div>
+        <button class="btn-ghost btn-sm" id="resetAllBtn" title="Xóa toàn bộ tiến độ">↺ Làm lại</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: QUIZ -->
+    <section id="tab-quiz" class="tab-panel active">
+      <div class="controls-card">
+        <div class="control-row">
+          <div class="control-label">Chọn bài (Unit):</div>
+          <div class="unit-pills" id="unitPills"></div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-label">Chọn phần (Part):</div>
+          <div class="part-pills" id="partPills"></div>
+        </div>
+
+        <div class="control-row control-toolbar">
+          <div class="mode-group">
+            <span class="control-label-inline">Kiểu trắc nghiệm:</span>
+            <label class="seg-btn">
+              <input type="radio" name="quizMode" value="letter" checked />
+              <span>Chọn chữ cái (A / B / C / D)</span>
+            </label>
+            <label class="seg-btn">
+              <input type="radio" name="quizMode" value="meaning" />
+              <span>4 đáp án xáo trộn (Học nghĩa)</span>
+            </label>
+            <label class="seg-btn seg-btn-study">
+              <input type="radio" name="quizMode" value="study" />
+              <span>⚡ Ôn nhanh (Tô vàng dấu hiệu + Đáp án)</span>
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <select id="statusFilter" class="select-input">
+              <option value="all">Tất cả câu hỏi</option>
+              <option value="unanswered">Chưa trả lời</option>
+              <option value="wrong">Chỉ câu làm sai</option>
+            </select>
+            <button class="btn-secondary btn-sm" id="resetUnitBtn">↺ Xóa tiến độ bài này</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="unit-banner" id="unitBanner"></div>
+
+      <div class="question-list" id="questionList"></div>
+    </section>
+
+    <!-- TAB 2: PART 5 & 6 SUMMARY -->
+    <section id="tab-stats56" class="tab-panel">
+      <div class="stats-header">
+        <div>
+          <h2>📊 Bảng Tổng Hợp Part 5 &amp; Part 6</h2>
+          <p class="muted">Thống kê chữ cái đáp án đúng nhiều nhất (A/B/C/D) và những từ/đáp án xuất hiện nhiều nhất trong toàn bộ 14 Unit.</p>
+        </div>
+        <div class="part56-scope" id="statsScopeGroup">
+          <button class="scope-btn active" data-scope="56">Gộp Part 5 + 6</button>
+          <button class="scope-btn" data-scope="5">Riêng Part 5</button>
+          <button class="scope-btn" data-scope="6">Riêng Part 6</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="stats-grid-2">
+        <div class="card">
+          <h3>🎯 Tỉ lệ chọn đáp án đúng theo chữ cái (A / B / C / D)</h3>
+          <p class="card-desc">Cho thấy chữ cái nào có tỉ lệ đúng cao nhất trong phần 5 &amp; 6.</p>
+          <div id="letterChart"></div>
+        </div>
+
+        <div class="card">
+          <h3>📅 Phân bố đáp án đúng theo từng Unit (1 → 14)</h3>
+          <p class="card-desc">Số câu đúng của A, B, C, D ở mỗi bài và chữ cái chiếm ưu thế nhất.</p>
+          <div class="table-wrap">
+            <table class="data-table" id="unitLetterTable"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <div class="table-header-row">
+          <div>
+            <h3>🏆 Bảng Tổng Hợp Từ / Đáp Án Đúng Nhiều Câu Nhất (Part 5 &amp; 6)</h3>
+            <p class="card-desc">Bấm vào một từ bất kỳ để xem danh sách tất cả các câu hỏi chứa đáp án đó.</p>
+          </div>
+          <input type="search" id="wordSearchInput" class="search-input" placeholder="Tìm từ (vd: to, which, any, have...)" />
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="topWordsTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WRITING 8 TOPICS + 30 SENTENCES -->
+    <section id="tab-writing" class="tab-panel">
+      <div class="controls-card">
+        <div class="control-row">
+          <div class="control-label">Chọn phần Viết:</div>
+          <div class="part-pills" id="writingSectionPills">
+            <button class="pill-btn active" data-wsec="topics">📝 Viết đoạn văn (8 Topic)</button>
+            <button class="pill-btn" data-wsec="sentences">🖼️ Viết câu theo từ gợi ý (30 Câu)</button>
+          </div>
+        </div>
+        <div class="control-row" id="writingTopicsRow">
+          <div class="control-label">Chọn Topic Phần Viết (8 bài rút gọn chuẩn điểm):</div>
+          <div class="unit-pills" id="writingPills"></div>
+        </div>
+        <div class="control-row control-toolbar">
+          <div class="mode-group">
+            <span class="control-label-inline">Chế độ học viết:</span>
+            <label class="seg-btn seg-btn-study">
+              <input type="radio" name="writingMode" value="read" checked />
+              <span>📖 Ôn nhanh (Tô vàng cấu trúc &amp; từ khóa)</span>
+            </label>
+            <label class="seg-btn">
+              <input type="radio" name="writingMode" value="practice" />
+              <span>⌨️ Luyện nhớ (Tự gõ lại)</span>
+            </label>
+          </div>
+          <div class="filter-group" id="writingViWrap">
+            <label class="seg-btn">
+              <input type="checkbox" id="toggleWritingVi" checked />
+              <span>Hiện dịch nghĩa</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="writingList" class="writing-list"></div>
+    </section>
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop" id="imgModal" hidden>
+    <div class="modal-img-box">
+      <button class="modal-close" id="imgModalClose" aria-label="Đóng">✕</button>
+      <img id="imgModalSrc" src="" alt="Part 1 Preview" />
+      <p id="imgModalCaption" class="modal-caption"></p>
+    </div>
+  </div>
+
+  <!-- Word Detail Modal -->
+  <div class="modal-backdrop" id="wordModal" hidden>
+    <div class="modal-card">
+      <div class="modal-card-header">
+        <h3 id="wordModalTitle">Chi tiết từ</h3>
+        <button class="modal-close" id="wordModalClose" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-card-body" id="wordModalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="writing_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
