@@ -237,7 +237,7 @@ window.WRITING_SENTENCES = [
   { id: 9, image: "images/writing/s9.jpg", cues: "focus / study / obvious", sentence: "It is obvious that he is focusing on his study." },
   { id: 10, image: "images/writing/s10.jpg", cues: "There / who / against", sentence: "There is a boy who is standing against a tree." },
   { id: 11, image: "images/writing/s11.jpg", cues: "eat / while / drive", sentence: "The woman is eating a burger while she is driving." },
-  { id: 12, image: "images/writing/s12.jpg", cues: "if / fit / buy", sentence: "She will buy the dress if it fits." },
+  { id: 12, image: "images/writing/s12.jpg", cues: "if / fit / buy", sentence: "The woman will buy the dress if it fits." },
   { id: 13, image: "images/writing/s13.jpg", cues: "woman / walk / stair", sentence: "The woman is walking up the stairs." },
   { id: 14, image: "images/writing/s14.jpg", cues: "They / because / cold", sentence: "They are wearing warm clothes because the weather is very cold." },
   { id: 15, image: "images/writing/s15.jpg", cues: "outdoors / and / talk", sentence: "Four people are sitting outdoors, and they are talking happily." },
