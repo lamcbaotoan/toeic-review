@@ -241,7 +241,7 @@ window.WRITING_SENTENCES = [
   { id: 13, image: "images/writing/s13.jpg", cues: "woman / walk / stair", sentence: "The woman is walking up the stairs." },
   { id: 14, image: "images/writing/s14.jpg", cues: "They / because / cold", sentence: "They are wearing warm clothes because the weather is very cold." },
   { id: 15, image: "images/writing/s15.jpg", cues: "outdoors / and / talk", sentence: "Four people are sitting outdoors, and they are talking happily." },
-  { id: 16, image: "images/writing/s16.jpg", cues: "work / that / on time", sentence: "She has a lot of work that she must finish on time." },
+  { id: 16, image: "images/writing/s16.jpg", cues: "work / that / on time", sentence: "The woman has a lot of work that she must finish on time." },
   { id: 17, image: "images/writing/s17.jpg", cues: "carry / while / airport", sentence: "They are carrying bags while walking at the airport." },
   { id: 18, image: "images/writing/s18.jpg", cues: "show / how / cook", sentence: "The woman is showing the girl how to cook." },
   { id: 19, image: "images/writing/s19.jpg", cues: "beautiful / moreover / dance", sentence: "The woman looks very beautiful; moreover, she dances well." },
