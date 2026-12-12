@@ -229,7 +229,7 @@ window.WRITING_SENTENCES = [
   { id: 1, image: "images/writing/s1.jpg", cues: "man / happy / because", sentence: "The man looks very happy because he is smiling." },
   { id: 2, image: "images/writing/s2.jpg", cues: "students / and / teacher", sentence: "The students are studying, and the teacher is helping them." },
   { id: 3, image: "images/writing/s3.jpg", cues: "woman / while / sit", sentence: "The woman is reading a book while she is sitting on a bench." },
-  { id: 4, image: "images/writing/s4.jpg", cues: "man / whereas / discuss", sentence: "The employees are discussing the work, whereas the man is standing." },
+  { id: 4, image: "images/writing/s4.jpg", cues: "man / whereas / discuss", sentence: "The people are discussing the work, whereas the man is standing." },
   { id: 5, image: "images/writing/s5.jpg", cues: "stand / wall / conversation", sentence: "Two people are standing against the wall and having a conversation." },
   { id: 6, image: "images/writing/s6.jpg", cues: "woman / hold / table", sentence: "The woman is holding a pen while working at the table." },
   { id: 7, image: "images/writing/s7.jpg", cues: "grandfather / lucky money / give", sentence: "The grandfather is giving lucky money to the children." },
