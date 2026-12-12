@@ -4,11 +4,19 @@ window.WRITING_TOPICS = [
     title: "Cấm hút thuốc nơi công cộng (Good rule)",
     promptEn: "In some countries, people are no longer allowed to smoke in many public places and office buildings. Do you think this is a good rule or a bad rule? Use specific reasons and details to support your position.",
     promptVi: "Ở một số quốc gia, mọi người không còn được phép hút thuốc ở nhiều nơi công cộng và các tòa nhà văn phòng. Bạn nghĩ đây là một quy định tốt hay xấu? Hãy dùng lý do và chi tiết cụ thể để bảo vệ quan điểm của bạn.",
+    promptIntro: {
+      en: "Nowadays, in some countries, people are no longer allowed to smoke in many public places and office buildings. In my opinion, I think this is a good rule.",
+      vi: "Ngày nay, ở một số quốc gia, mọi người không còn được phép hút thuốc ở nhiều nơi công cộng và tòa nhà văn phòng. Theo tôi, tôi nghĩ đây là một quy định tốt."
+    },
+    promptOutro: {
+      en: "In conclusion, I strongly believe that this is a good rule. People should follow it.",
+      vi: "Tóm lại, tôi tin chắc rằng đây là một quy định tốt. Mọi người nên tuân theo nó."
+    },
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, in some countries, people are no longer allowed to smoke in many public places and office buildings. In my opinion, I think this is a good rule.",
-        vi: "Ngày nay, ở một số quốc gia, mọi người không còn được phép hút thuốc ở nhiều nơi công cộng và tòa nhà văn phòng. Theo tôi, tôi nghĩ đây là một quy định tốt."
+        en: "Nowadays, people are not allowed to smoke in many public places and office buildings. In my opinion, I think this is a very good rule.",
+        vi: "Ngày nay, mọi người không được phép hút thuốc ở nhiều nơi công cộng và tòa nhà văn phòng. Theo tôi, đây là một quy định rất tốt."
       },
       {
         label: "Thân bài 1",
@@ -22,8 +30,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that this is a good rule. People should follow it.",
-        vi: "Tóm lại, tôi tin chắc rằng đây là một quy định tốt. Mọi người nên tuân theo nó."
+        en: "In conclusion, I strongly believe that banning smoking in public places is a great idea. Every country should keep this rule to protect people.",
+        vi: "Tóm lại, tôi tin chắc rằng cấm hút thuốc nơi công cộng là một ý tưởng tuyệt vời. Mọi quốc gia nên giữ quy định này để bảo vệ mọi người."
       }
     ]
   },
@@ -32,11 +40,19 @@ window.WRITING_TOPICS = [
     title: "Ăn ngoài hàng hay ăn ở nhà (Eat at home)",
     promptEn: "Some people prefer to eat at food stands or restaurants. Other people prefer to prepare and eat food at home. Which do you prefer? Use specific reasons and examples to support your answer.",
     promptVi: "Một số người thích ăn ở các quán ăn đường phố hoặc nhà hàng. Những người khác lại thích tự chuẩn bị và ăn uống tại nhà. Bạn thích cách nào hơn? Hãy dùng lý do và ví dụ cụ thể để chứng minh cho câu trả lời của bạn.",
+    promptIntro: {
+      en: "Nowadays, some people prefer to eat at food stands or restaurants. Other people prefer to prepare and eat food at home. In my opinion, I prefer to prepare and eat food at home.",
+      vi: "Ngày nay, một số người thích ăn ở quán ăn hoặc nhà hàng. Người khác thích tự chuẩn bị và ăn đồ ăn tại nhà. Theo tôi, tôi thích tự chuẩn bị và ăn ở nhà hơn."
+    },
+    promptOutro: {
+      en: "In conclusion, I strongly believe that I prefer to prepare and eat food at home. It is the best choice.",
+      vi: "Tóm lại, tôi tin chắc rằng tôi thích tự chuẩn bị và ăn ở nhà hơn. Đây là lựa chọn tốt nhất."
+    },
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, some people prefer to eat at food stands or restaurants. Other people prefer to prepare and eat food at home. In my opinion, I prefer to prepare and eat food at home.",
-        vi: "Ngày nay, một số người thích ăn ở quán ăn hoặc nhà hàng. Người khác thích tự chuẩn bị và ăn đồ ăn tại nhà. Theo tôi, tôi thích tự chuẩn bị và ăn ở nhà hơn."
+        en: "Nowadays, some people eat at restaurants, while others prepare and eat food at home. In my opinion, I prefer to prepare and eat food at home.",
+        vi: "Ngày nay, một số người ăn ở nhà hàng, trong khi người khác chuẩn bị và ăn đồ ăn tại nhà. Theo tôi, tôi thích chuẩn bị và ăn tại nhà hơn."
       },
       {
         label: "Thân bài 1",
@@ -50,8 +66,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that I prefer to prepare and eat food at home. It is the best choice.",
-        vi: "Tóm lại, tôi tin chắc rằng tôi thích tự chuẩn bị và ăn ở nhà hơn. Đây là lựa chọn tốt nhất."
+        en: "In conclusion, I strongly believe that preparing and eating food at home is the best choice. Everyone should cook at home to stay healthy and save money.",
+        vi: "Tóm lại, tôi tin rằng tự nấu và ăn ở nhà là lựa chọn tốt nhất. Mọi người nên nấu ăn ở nhà để khỏe mạnh và tiết kiệm tiền."
       }
     ]
   },
@@ -60,11 +76,19 @@ window.WRITING_TOPICS = [
     title: "Trẻ em lớn lên ở nông thôn hay thành phố (Agree – Nông thôn)",
     promptEn: "It is better for children to grow up in the countryside than in a big city. Do you agree or disagree? Use specific reasons and examples to develop your essay.",
     promptVi: "Trẻ em lớn lên ở vùng nông thôn sẽ tốt hơn ở thành phố lớn. Bạn đồng ý hay không đồng ý? Hãy dùng lý do và ví dụ cụ thể để phát triển bài luận của bạn.",
+    promptIntro: {
+      en: "Nowadays, it is better for children to grow up in the countryside than in a big city. In my opinion, I totally agree with this idea.",
+      vi: "Ngày nay, trẻ em lớn lên ở nông thôn tốt hơn ở thành phố lớn. Theo tôi, tôi hoàn toàn đồng ý với ý kiến này."
+    },
+    promptOutro: {
+      en: "In conclusion, I strongly believe that it is better for children to grow up in the countryside than in a big city. Parents should think about this.",
+      vi: "Tóm lại, tôi tin chắc rằng trẻ em lớn lên ở nông thôn tốt hơn ở thành phố lớn. Cha mẹ nên suy nghĩ về điều này."
+    },
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, it is better for children to grow up in the countryside than in a big city. In my opinion, I totally agree with this idea.",
-        vi: "Ngày nay, trẻ em lớn lên ở nông thôn tốt hơn ở thành phố lớn. Theo tôi, tôi hoàn toàn đồng ý với ý kiến này."
+        en: "Nowadays, many people talk about where children should live. In my opinion, I totally agree that it is better for children to grow up in the countryside than in a big city.",
+        vi: "Ngày nay, nhiều người bàn luận về nơi trẻ em nên sống. Theo tôi, tôi hoàn toàn đồng ý rằng trẻ em lớn lên ở nông thôn tốt hơn ở thành phố lớn."
       },
       {
         label: "Thân bài 1",
@@ -78,8 +102,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that it is better for children to grow up in the countryside than in a big city. Parents should think about this.",
-        vi: "Tóm lại, tôi tin chắc rằng trẻ em lớn lên ở nông thôn tốt hơn ở thành phố lớn. Cha mẹ nên suy nghĩ về điều này."
+        en: "In conclusion, I strongly believe that the countryside is a great place for children to grow up. Parents should let their children enjoy nature there.",
+        vi: "Tóm lại, tôi tin rằng nông thôn là nơi tuyệt vời để trẻ lớn lên. Cha mẹ nên cho con tận hưởng thiên nhiên ở đó."
       }
     ]
   },
@@ -88,11 +112,19 @@ window.WRITING_TOPICS = [
     title: "Trả lương người trẻ bằng người lớn tuổi (Agree)",
     promptEn: "Employers should pay young people the same salary as older colleagues doing the same job. To what extent do you agree or disagree? Use specific reasons and examples to develop your essay.",
     promptVi: "Các nhà tuyển dụng nên trả lương cho người trẻ bằng với các đồng nghiệp lớn tuổi làm cùng một công việc. Bạn đồng ý hay không đồng ý ở mức độ nào? Hãy dùng lý do và ví dụ cụ thể để phát triển bài luận của bạn.",
+    promptIntro: {
+      en: "Nowadays, employers should pay young people the same salary as older colleagues doing the same job. In my opinion, I totally agree with this idea.",
+      vi: "Ngày nay, chủ doanh nghiệp nên trả lương cho người trẻ bằng với đồng nghiệp lớn tuổi làm cùng một công việc. Theo tôi, tôi hoàn toàn đồng ý với ý kiến này."
+    },
+    promptOutro: {
+      en: "In conclusion, I strongly believe that employers should pay young people the same salary as older colleagues doing the same job. Companies should follow this rule.",
+      vi: "Tóm lại, tôi tin chắc rằng chủ doanh nghiệp nên trả lương cho người trẻ bằng đồng nghiệp lớn tuổi làm cùng công việc. Các công ty nên làm theo quy tắc này."
+    },
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, employers should pay young people the same salary as older colleagues doing the same job. In my opinion, I totally agree with this idea.",
-        vi: "Ngày nay, chủ doanh nghiệp nên trả lương cho người trẻ bằng với đồng nghiệp lớn tuổi làm cùng một công việc. Theo tôi, tôi hoàn toàn đồng ý với ý kiến này."
+        en: "Nowadays, salary at work is an important topic. In my opinion, I totally agree that employers should pay young people the same salary as older colleagues doing the same job.",
+        vi: "Ngày nay, tiền lương khi đi làm là một chủ đề quan trọng. Theo tôi, tôi hoàn toàn đồng ý rằng chủ doanh nghiệp nên trả lương cho người trẻ bằng với đồng nghiệp lớn tuổi làm cùng một công việc."
       },
       {
         label: "Thân bài 1",
@@ -106,8 +138,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that employers should pay young people the same salary as older colleagues doing the same job. Companies should follow this rule.",
-        vi: "Tóm lại, tôi tin chắc rằng chủ doanh nghiệp nên trả lương cho người trẻ bằng đồng nghiệp lớn tuổi làm cùng công việc. Các công ty nên làm theo quy tắc này."
+        en: "In conclusion, I strongly believe that equal work deserves equal pay. Companies should follow this rule to keep good young workers.",
+        vi: "Tóm lại, tôi tin rằng làm việc ngang nhau xứng đáng nhận lương ngang nhau. Các công ty nên làm theo quy tắc này để giữ nhân viên trẻ giỏi."
       }
     ]
   },
@@ -116,11 +148,19 @@ window.WRITING_TOPICS = [
     title: "Doanh nghiệp làm mọi thứ để kiếm lợi nhuận (Disagree)",
     promptEn: "Do you agree or disagree with the following statement? Businesses should do anything they can to make a profit. Use specific reasons and examples to support your position.",
     promptVi: "Bạn đồng ý hay không đồng ý với nhận định sau? Các doanh nghiệp nên làm bất cứ điều gì có thể để tạo ra lợi nhuận. Hãy dùng lý do và ví dụ cụ thể để bảo vệ quan điểm của bạn.",
+    promptIntro: {
+      en: "Nowadays, many people say that businesses should do anything they can to make a profit. In my opinion, I totally disagree with this idea.",
+      vi: "Ngày nay, nhiều người nói rằng doanh nghiệp nên làm bất cứ điều gì có thể để kiếm lợi nhuận. Theo tôi, tôi hoàn toàn không đồng ý với ý kiến này."
+    },
+    promptOutro: {
+      en: "In conclusion, I strongly believe that businesses should not do anything they can to make a profit. Companies should protect people first.",
+      vi: "Tóm lại, tôi tin chắc rằng doanh nghiệp không nên làm bất cứ điều gì để kiếm lợi nhuận. Các công ty nên bảo vệ con người trước."
+    },
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, many people say that businesses should do anything they can to make a profit. In my opinion, I totally disagree with this idea.",
-        vi: "Ngày nay, nhiều người nói rằng doanh nghiệp nên làm bất cứ điều gì có thể để kiếm lợi nhuận. Theo tôi, tôi hoàn toàn không đồng ý với ý kiến này."
+        en: "Nowadays, making money is the main goal of many companies. However, I totally disagree that businesses should do anything they can to make a profit.",
+        vi: "Ngày nay, kiếm tiền là mục tiêu chính của nhiều công ty. Tuy nhiên, tôi hoàn toàn không đồng ý rằng doanh nghiệp nên làm bất cứ điều gì có thể để kiếm lợi nhuận."
       },
       {
         label: "Thân bài 1",
@@ -134,8 +174,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that businesses should not do anything they can to make a profit. Companies should protect people first.",
-        vi: "Tóm lại, tôi tin chắc rằng doanh nghiệp không nên làm bất cứ điều gì để kiếm lợi nhuận. Các công ty nên bảo vệ con người trước."
+        en: "In conclusion, I strongly believe that businesses should not do bad things to make a profit. Companies must protect people and nature first.",
+        vi: "Tóm lại, tôi tin rằng doanh nghiệp không nên làm điều xấu để kiếm lợi nhuận. Các công ty phải bảo vệ con người và thiên nhiên trước tiên."
       }
     ]
   },
@@ -144,11 +184,19 @@ window.WRITING_TOPICS = [
     title: "Tại sao âm nhạc quan trọng với nhiều người?",
     promptEn: "People listen to music for different reasons and at different times. Why is music important to many people? Support your answer with specific reasons and examples.",
     promptVi: "Mọi người nghe nhạc vì nhiều lý do khác nhau và vào những thời điểm khác nhau. Tại sao âm nhạc lại quan trọng đối với nhiều người? Hãy chứng minh câu trả lời của bạn bằng các lý do và ví dụ cụ thể.",
+    promptIntro: {
+      en: "Nowadays, people listen to music for different reasons and at different times. In my opinion, music is important to many people for many reasons.",
+      vi: "Ngày nay, mọi người nghe nhạc vì nhiều lý do khác nhau và vào những thời điểm khác nhau. Theo tôi, âm nhạc quan trọng với nhiều người vì nhiều lý do."
+    },
+    promptOutro: {
+      en: "In conclusion, I strongly believe that music is important to many people. Everyone should listen to music.",
+      vi: "Tóm lại, tôi tin chắc rằng âm nhạc quan trọng với nhiều người. Mọi người nên nghe nhạc."
+    },
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, people listen to music for different reasons and at different times. In my opinion, music is important to many people for many reasons.",
-        vi: "Ngày nay, mọi người nghe nhạc vì nhiều lý do khác nhau và vào những thời điểm khác nhau. Theo tôi, âm nhạc quan trọng với nhiều người vì nhiều lý do."
+        en: "Nowadays, people listen to music for different reasons and at different times. In my opinion, music is very important to many people because it brings many benefits.",
+        vi: "Ngày nay, mọi người nghe nhạc vì nhiều lý do và vào những thời điểm khác nhau. Theo tôi, âm nhạc rất quan trọng với nhiều người vì nó mang lại nhiều lợi ích."
       },
       {
         label: "Thân bài 1",
@@ -162,8 +210,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that music is important to many people. Everyone should listen to music.",
-        vi: "Tóm lại, tôi tin chắc rằng âm nhạc quan trọng với nhiều người. Mọi người nên nghe nhạc."
+        en: "In conclusion, I strongly believe that music plays an important role in our life. Everyone should listen to music to feel happier every day.",
+        vi: "Tóm lại, tôi tin rằng âm nhạc đóng vai trò quan trọng trong cuộc sống. Mọi người nên nghe nhạc để cảm thấy vui vẻ hơn mỗi ngày."
       }
     ]
   },
@@ -172,11 +220,19 @@ window.WRITING_TOPICS = [
     title: "Xem TV có hại cho trẻ em (Agree)",
     promptEn: "Do you agree or disagree with the following statement? Watching TV is bad for children. Use specific reasons and examples to develop your essay.",
     promptVi: "Bạn đồng ý hay không đồng ý với nhận định sau? Xem TV có hại cho trẻ em. Hãy dùng lý do và ví dụ cụ thể để phát triển bài luận của bạn.",
+    promptIntro: {
+      en: "Nowadays, many people say that watching TV is bad for children. In my opinion, I totally agree that watching TV is bad for children.",
+      vi: "Ngày nay, nhiều người nói rằng xem TV có hại cho trẻ em. Theo tôi, tôi hoàn toàn đồng ý rằng xem TV có hại cho trẻ em."
+    },
+    promptOutro: {
+      en: "In conclusion, I strongly believe that watching TV is bad for children. Parents should limit TV time.",
+      vi: "Tóm lại, tôi tin chắc rằng xem TV có hại cho trẻ em. Cha mẹ nên giới hạn thời gian xem TV."
+    },
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, many people say that watching TV is bad for children. In my opinion, I totally agree that watching TV is bad for children.",
-        vi: "Ngày nay, nhiều người nói rằng xem TV có hại cho trẻ em. Theo tôi, tôi hoàn toàn đồng ý rằng xem TV có hại cho trẻ em."
+        en: "Nowadays, many children spend hours in front of the screen every day. In my opinion, I totally agree that watching TV is bad for children.",
+        vi: "Ngày nay, nhiều trẻ em dành hàng giờ trước màn hình mỗi ngày. Theo tôi, tôi hoàn toàn đồng ý rằng xem TV có hại cho trẻ em."
       },
       {
         label: "Thân bài 1",
@@ -190,8 +246,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that watching TV is bad for children. Parents should limit TV time.",
-        vi: "Tóm lại, tôi tin chắc rằng xem TV có hại cho trẻ em. Cha mẹ nên giới hạn thời gian xem TV."
+        en: "In conclusion, I strongly believe that watching TV brings many bad effects to children. Parents should limit TV time for their kids.",
+        vi: "Tóm lại, tôi tin rằng xem TV mang lại nhiều tác hại cho trẻ em. Cha mẹ nên giới hạn thời gian xem TV của con cái."
       }
     ]
   },
@@ -200,11 +256,19 @@ window.WRITING_TOPICS = [
     title: "Thời gian rảnh ở ngoài trời hay trong nhà (Outdoors)",
     promptEn: "Some people prefer to spend their free time outdoors. Other people prefer to spend their leisure time indoors. Would you prefer to be outside or would you prefer to be inside for your leisure activities? Use specific reasons and examples to explain your choice.",
     promptVi: "Một số người thích dành thời gian rảnh ở ngoài trời. Những người khác lại thích dành thời gian thư giãn ở trong nhà. Bạn thích ở ngoài trời hay ở trong nhà cho các hoạt động giải trí của mình? Hãy dùng lý do và ví dụ cụ thể để giải thích lựa chọn của bạn.",
+    promptIntro: {
+      en: "Nowadays, some people prefer to spend their free time outdoors. Other people prefer to spend their leisure time indoors. In my opinion, I prefer to spend my free time outdoors.",
+      vi: "Ngày nay, một số người thích dành thời gian rảnh ở ngoài trời. Người khác thích dành thời gian thư giãn ở trong nhà. Theo tôi, tôi thích dành thời gian rảnh ở ngoài trời hơn."
+    },
+    promptOutro: {
+      en: "In conclusion, I strongly believe that I prefer to spend my free time outdoors. It is the best choice.",
+      vi: "Tóm lại, tôi tin chắc rằng tôi thích dành thời gian rảnh ở ngoài trời hơn. Đây là lựa chọn tốt nhất."
+    },
     paragraphs: [
       {
         label: "Mở bài",
-        en: "Nowadays, some people prefer to spend their free time outdoors. Other people prefer to spend their leisure time indoors. In my opinion, I prefer to spend my free time outdoors.",
-        vi: "Ngày nay, một số người thích dành thời gian rảnh ở ngoài trời. Người khác thích dành thời gian thư giãn ở trong nhà. Theo tôi, tôi thích dành thời gian rảnh ở ngoài trời hơn."
+        en: "Nowadays, some people spend their free time indoors, while others go outside. In my opinion, I prefer to spend my free time outdoors.",
+        vi: "Ngày nay, một số người dành thời gian rảnh trong nhà, trong khi người khác đi ra ngoài. Theo tôi, tôi thích dành thời gian rảnh ở ngoài trời hơn."
       },
       {
         label: "Thân bài 1",
@@ -218,8 +282,8 @@ window.WRITING_TOPICS = [
       },
       {
         label: "Kết bài",
-        en: "In conclusion, I strongly believe that I prefer to spend my free time outdoors. It is the best choice.",
-        vi: "Tóm lại, tôi tin chắc rằng tôi thích dành thời gian rảnh ở ngoài trời hơn. Đây là lựa chọn tốt nhất."
+        en: "In conclusion, I strongly believe that spending free time outdoors is the best choice. Everyone should go outside more to stay healthy and happy.",
+        vi: "Tóm lại, tôi tin rằng dành thời gian rảnh ngoài trời là lựa chọn tốt nhất. Mọi người nên ra ngoài nhiều hơn để khỏe mạnh và vui vẻ."
       }
     ]
   }

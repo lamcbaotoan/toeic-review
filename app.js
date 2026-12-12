@@ -881,8 +881,9 @@
     const topicsRow = document.getElementById("writingTopicsRow");
     const viWrap = document.getElementById("writingViWrap");
     const wToggle = document.getElementById("writingViewToggle");
-    if (topicsRow) topicsRow.style.display = state.writingSection === "topics" ? "" : "none";
-    if (viWrap) viWrap.style.display = state.writingSection === "topics" ? "" : "none";
+    const isTopicsMode = state.writingSection === "topics" || state.writingSection === "topics_prompt";
+    if (topicsRow) topicsRow.style.display = isTopicsMode ? "" : "none";
+    if (viWrap) viWrap.style.display = isTopicsMode ? "" : "none";
     if (wToggle) wToggle.style.display = state.writingSection === "sentences" ? "inline-flex" : "none";
 
     document.querySelectorAll("#writingSectionPills .pill-btn").forEach((b) => {
@@ -1010,11 +1011,16 @@
       const card = document.createElement("div");
       card.className = "writing-card";
 
+      const isPromptTrick = state.writingSection === "topics_prompt";
+      const badgeText = isPromptTrick
+        ? "Mẹo chép từ đề (Mở & Kết) + Thân giữ nguyên"
+        : "4 đoạn • Chuẩn khung Mở - Thân 1 - Thân 2 - Kết";
+
       const head = document.createElement("div");
       head.className = "writing-card-head";
       head.innerHTML = `
         <h3>✍️ Topic ${tp.id}: ${escapeHtml(tp.title)}</h3>
-        <span class="q-badge">4 đoạn • Chuẩn khung Mở - Thân 1 - Thân 2 - Kết</span>
+        <span class="q-badge">${badgeText}</span>
       `;
       card.appendChild(head);
 
@@ -1031,7 +1037,14 @@
         card.appendChild(promptBox);
       }
 
-      tp.paragraphs.forEach((p) => {
+      const activeParas = tp.paragraphs.map((p) => {
+        if (!isPromptTrick) return p;
+        if (p.label === "Mở bài" && tp.promptIntro) return { label: "Mở bài (Chép từ đề)", en: tp.promptIntro.en, vi: tp.promptIntro.vi };
+        if (p.label === "Kết bài" && tp.promptOutro) return { label: "Kết bài (Chép từ đề)", en: tp.promptOutro.en, vi: tp.promptOutro.vi };
+        return p;
+      });
+
+      activeParas.forEach((p) => {
         const pDiv = document.createElement("div");
         pDiv.className = "writing-para";
 
