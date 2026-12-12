@@ -894,10 +894,10 @@
     listEl.innerHTML = "";
 
     if (state.writingSection === "sentences") {
-      const tips = document.createElement("div");
+      const tips = document.createElement("details");
       tips.className = "writing-tips-banner";
       tips.innerHTML = `
-        <h4>💡 Mẹo nhỏ nhớ nhanh 30 câu khi vào phòng thi:</h4>
+        <summary>💡 Mẹo nhỏ nhớ nhanh 30 câu (Bấm để mở/ẩn) ▾</summary>
         <ol>
           <li><strong>Hành động đang diễn ra trong tranh:</strong> Luôn chia thì hiện tại tiếp diễn (<code>is/are + V-ing</code>).</li>
           <li><strong>Dấu chấm phẩy (<code>;</code>):</strong> Nhớ đặt dấu <code>;</code> trước <code>therefore</code> (câu 20) và <code>moreover</code> (câu 19), theo sau là dấu phẩy (<code>,</code>).</li>

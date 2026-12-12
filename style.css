@@ -1059,15 +1059,28 @@ body {
   background: #fffbeb;
   border: 1.5px solid #f59e0b;
   border-radius: var(--radius);
-  padding: 14px 18px;
+  padding: 10px 14px;
   color: #78350f;
-  font-size: 14px;
+  font-size: 13px;
 }
 
-.writing-tips-banner h4 {
-  margin: 0 0 8px;
-  font-size: 15px;
+.writing-tips-banner summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
   color: #92400e;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.writing-tips-banner summary::-webkit-details-marker {
+  display: none;
+}
+
+.writing-tips-banner[open] summary {
+  margin-bottom: 8px;
 }
 
 .writing-tips-banner ol {
